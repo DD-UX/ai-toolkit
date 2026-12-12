@@ -1,0 +1,243 @@
+<title>AI Toolkit Map</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    --bg: #F2F4F6;
+    --surface: #FFFFFF;
+    --ink: #1A2029;
+    --ink-2: #4A5563;
+    --ink-3: #7B8794;
+    --line: #D7DDE3;
+    --accent: #0E7C73;
+    --accent-ink: #FFFFFF;
+    --accent-soft: #D9F0ED;
+    --block: #B4540A;
+    --block-soft: #FBE9D8;
+    --ok-soft: #E3EEF7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #12161B;
+      --surface: #1A2028;
+      --ink: #E6EAEE;
+      --ink-2: #AEB7C1;
+      --ink-3: #7C8793;
+      --line: #2B333D;
+      --accent: #34C9B9;
+      --accent-ink: #0F1A19;
+      --accent-soft: #163B38;
+      --block: #F0A05A;
+      --block-soft: #3B2A18;
+      --ok-soft: #1E2A36;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #12161B;
+    --surface: #1A2028;
+    --ink: #E6EAEE;
+    --ink-2: #AEB7C1;
+    --ink-3: #7C8793;
+    --line: #2B333D;
+    --accent: #34C9B9;
+    --accent-ink: #0F1A19;
+    --accent-soft: #163B38;
+    --block: #F0A05A;
+    --block-soft: #3B2A18;
+    --ok-soft: #1E2A36;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page { max-width: 960px; margin: 0 auto; padding: 56px 24px 72px; display: grid; gap: 56px; }
+
+  .eyebrow {
+    font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3);
+  }
+  h1, h2 {
+    font-family: "IBM Plex Sans Condensed", "IBM Plex Sans", system-ui, sans-serif;
+    font-weight: 600; letter-spacing: -.01em; text-wrap: balance; margin: 0;
+  }
+  h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.05; max-width: 20ch; }
+  h2 { font-size: 24px; line-height: 1.15; }
+  .lede { font-size: 19px; color: var(--ink-2); max-width: 52ch; margin: 0; }
+  .lede strong { color: var(--ink); font-weight: 500; }
+  header { display: grid; gap: 18px; }
+
+  section { display: grid; gap: 20px; }
+  .sec-head { display: grid; gap: 6px; }
+
+  /* Flow diagram */
+  .flow { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 24px 20px; overflow-x: auto; }
+  .flow svg { display: block; width: 100%; min-width: 720px; height: auto; }
+  .flow text { font-family: "IBM Plex Sans", system-ui, sans-serif; fill: var(--ink); font-size: 13px; }
+  .flow .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11px; fill: var(--ink-3); letter-spacing: .06em; }
+  .flow .box { fill: var(--surface); stroke: var(--line); stroke-width: 1.2; }
+  .flow .box-accent { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.2; }
+  .flow .box-block { fill: var(--block-soft); stroke: var(--block); stroke-width: 1.2; }
+  .flow .arrow { stroke: var(--ink-3); stroke-width: 1.4; fill: none; }
+  .flow .arrow-fast { stroke: var(--accent); stroke-width: 1.6; fill: none; stroke-dasharray: 5 4; }
+  .flow .caption { fill: var(--ink-2); font-size: 12px; }
+  .flow .cap-accent { fill: var(--accent); font-weight: 500; }
+  .flow .cap-block { fill: var(--block); font-weight: 500; }
+
+  /* Q/A grid */
+  .qa { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .qa > div { background: var(--surface); padding: 20px 20px 22px; display: grid; gap: 8px; align-content: start; }
+  .qa .q { font-family: "IBM Plex Sans Condensed", "IBM Plex Sans", sans-serif; font-weight: 600; font-size: 19px; line-height: 1.2; text-wrap: balance; }
+  .qa .a { color: var(--ink-2); font-size: 15px; margin: 0; }
+  .qa .a b { color: var(--accent); font-weight: 500; }
+  @media (max-width: 720px) { .qa { grid-template-columns: 1fr; } }
+
+  /* Levels ladder */
+  .ladder { display: grid; grid-template-columns: 56px 1fr 1fr 1fr 1fr; gap: 10px; align-items: end; }
+  .ladder .lvl { display: grid; gap: 8px; }
+  .ladder .bar { border-radius: 3px 3px 0 0; background: var(--accent); opacity: .85; }
+  .ladder .bar.async { background: var(--ink-3); opacity: .5; }
+  .ladder .n { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; color: var(--ink-3); letter-spacing: .06em; }
+  .ladder .t { font-size: 14px; color: var(--ink); font-weight: 500; }
+  .ladder .b { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .ladder .axis { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11px; color: var(--ink-3); writing-mode: vertical-rl; transform: rotate(180deg); align-self: stretch; text-align: center; letter-spacing: .08em; }
+  .ladder-note { color: var(--ink-2); font-size: 15px; max-width: 62ch; margin: 0; }
+  .ladder-note b { color: var(--block); font-weight: 500; }
+  @media (max-width: 720px) { .ladder { grid-template-columns: 1fr 1fr; } .ladder .axis { display: none; } }
+
+  /* Rules */
+  .rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .rule { border-top: 2px solid var(--accent); padding-top: 12px; display: grid; gap: 6px; }
+  .rule .k { font-family: "IBM Plex Sans Condensed", sans-serif; font-weight: 600; font-size: 18px; line-height: 1.2; }
+  .rule p { margin: 0; color: var(--ink-2); font-size: 15px; }
+  @media (max-width: 720px) { .rules { grid-template-columns: 1fr; } }
+
+  footer { border-top: 1px solid var(--line); padding-top: 20px; display: grid; gap: 6px; color: var(--ink-2); font-size: 15px; max-width: 70ch; }
+  footer .eyebrow { color: var(--ink-3); }
+</style>
+
+<div class="page">
+  <header>
+    <div class="eyebrow">AI Toolkit · design document v0.6</div>
+    <h1>Let AI work on any repo without breaking what already works, and without slowing you down.</h1>
+    <p class="lede">A Claude Code plugin that <strong>understands</strong> the project, <strong>pins down</strong> what works today, and makes every new feature get <strong>specified, implemented and verified</strong> with clear roles and controls that inform before they block.</p>
+  </header>
+
+  <section>
+    <div class="sec-head">
+      <div class="eyebrow">The cycle</div>
+      <h2>From an unknown repo to a PR that can be merged</h2>
+    </div>
+    <div class="flow">
+      <svg viewBox="0 0 900 300" role="img" aria-label="Toolkit flow: discovery, baseline, spec, feature, gates, release, with a fast path that skips spec and opinion gates">
+        <text class="mono" x="0" y="14">ONCE PER PROJECT</text>
+        <rect class="box" x="0" y="26" width="200" height="58" rx="4"/>
+        <text x="14" y="50" font-weight="500">Discovery</text>
+        <text class="caption" x="14" y="70">map, graph, inherited context</text>
+
+        <rect class="box" x="230" y="26" width="200" height="58" rx="4"/>
+        <text x="244" y="50" font-weight="500">Baseline</text>
+        <text class="caption" x="244" y="70">what works today, pinned</text>
+
+        <rect class="box" x="460" y="26" width="200" height="58" rx="4"/>
+        <text x="474" y="50" font-weight="500">Generation</text>
+        <text class="caption" x="474" y="70">CLAUDE.md, agents, hooks</text>
+
+        <path class="arrow" d="M200 55 H228" marker-end="url(#ah)"/>
+        <path class="arrow" d="M430 55 H458" marker-end="url(#ah)"/>
+
+        <text class="mono" x="0" y="134">PER FEATURE</text>
+        <rect class="box-accent" x="0" y="146" width="150" height="58" rx="4"/>
+        <text x="14" y="170" font-weight="500">Spec</text>
+        <text class="caption" x="14" y="190">criteria with IDs</text>
+
+        <rect class="box" x="180" y="146" width="150" height="58" rx="4"/>
+        <text x="194" y="170" font-weight="500">Scaffold</text>
+        <text class="caption" x="194" y="190">your convention</text>
+
+        <rect class="box" x="360" y="146" width="150" height="58" rx="4"/>
+        <text x="374" y="170" font-weight="500">Implement</text>
+        <text class="caption" x="374" y="190">tests and code, separated</text>
+
+        <rect class="box-block" x="540" y="146" width="150" height="58" rx="4"/>
+        <text x="554" y="170" font-weight="500">Gates</text>
+        <text class="caption" x="554" y="190">traceability blocks</text>
+
+        <rect class="box" x="720" y="146" width="150" height="58" rx="4"/>
+        <text x="734" y="170" font-weight="500">Release</text>
+        <text class="caption" x="734" y="190">PR to main, at minimum</text>
+
+        <path class="arrow" d="M150 175 H178" marker-end="url(#ah)"/>
+        <path class="arrow" d="M330 175 H358" marker-end="url(#ah)"/>
+        <path class="arrow" d="M510 175 H538" marker-end="url(#ah)"/>
+        <path class="arrow" d="M690 175 H718" marker-end="url(#ah)"/>
+
+        <path class="arrow-fast" d="M435 204 V246 H640 V204" marker-end="url(#ahf)"/>
+        <text class="caption cap-accent" x="445" y="268">Fast path: fixes an existing criterion, skips spec and opinion, keeps traceability</text>
+
+        <text class="mono" x="360" y="226">levels 0 and 1 · ms to seconds</text>
+
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="var(--ink-3)"/>
+          </marker>
+          <marker id="ahf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/>
+          </marker>
+        </defs>
+      </svg>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <div class="eyebrow">What it solves</div>
+      <h2>Nine questions that used to be answered by eye</h2>
+    </div>
+    <div class="qa">
+      <div><div class="q">What is in this repo?</div><p class="a">It tells you, with evidence: how it builds and tests, which conventions exist, where the debt is, which AI rules are already there. <b>What it cannot know, it asks.</b></p></div>
+      <div><div class="q">Did I break something?</div><p class="a">You know right away: before anything is touched, <b>what worked</b> gets pinned, and every change is compared against it. Known breakage is recorded with an owner and a date, not hidden.</p></div>
+      <div><div class="q">Who decides?</div><p class="a"><b>Product</b>, on what gets done. Engineering, on how, and it has to propose a way, not say no. If the spec is wrong, the spec gets fixed; it is not argued in the code.</p></div>
+      <div><div class="q">Was it done as asked?</div><p class="a">Yes or no, no interpretation: every criterion in the spec must point to <b>code and a test</b>. If one does not, it does not merge.</p></div>
+      <div><div class="q">Does it slow me down?</div><p class="a">No. While you edit, only things that take <b>seconds</b> run. Slow checks run on the side and notify you. A small fix skips the spec and the reviews.</p></div>
+      <div><div class="q">How do I stop an agent from touching what it should not?</div><p class="a">It cannot. Permissions are <b>technical</b>: reviewers have no write tool, the implementer cannot edit tests, the test writer cannot edit production code.</p></div>
+      <div><div class="q">Does it work on another stack?</div><p class="a">Yes. The core knows no languages; it asks an <b>adapter</b> for capabilities. If the stack has no tool for something, it says so and carries on with the rest.</p></div>
+      <div><div class="q">Can a foreign repo manipulate the agent?</div><p class="a">No. What it reads in the repo (READMEs, comments, other people's rules) is <b>never executed</b> as an instruction. Secrets are reported, not copied. Outside a short list of commands, it asks you.</p></div>
+      <div><div class="q">How do I know it helps more than it nags?</div><p class="a">Because it is <b>measured</b>: every agent counts correct findings and noise, over several runs. If it nags more than it helps, it stops blocking on its own.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <div class="eyebrow">Tiered verification</div>
+      <h2>The more it costs, the later it runs and the farther from the keyboard</h2>
+    </div>
+    <div class="ladder">
+      <div class="axis">cost</div>
+      <div class="lvl"><div class="bar" style="height:24px"></div><div class="n">LEVEL 0</div><div class="t">Lint and types</div><div class="b">synchronous · 2 s</div></div>
+      <div class="lvl"><div class="bar" style="height:56px"></div><div class="n">LEVEL 1</div><div class="t">Related tests</div><div class="b">on task close · 30 s</div></div>
+      <div class="lvl"><div class="bar async" style="height:112px"></div><div class="n">LEVEL 2</div><div class="t">Full suite, e2e, performance</div><div class="b">async · minutes</div></div>
+      <div class="lvl"><div class="bar async" style="height:150px"></div><div class="n">LEVEL 3</div><div class="t">CI and reviewers</div><div class="b">on the PR</div></div>
+    </div>
+    <p class="ladder-note">Only four things block a PR: a <b>regression</b> without an exception, an <b>untraced criterion</b>, a <b>security finding</b>, and <b>blind verification</b>. Everything else informs.</p>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <div class="eyebrow">Three rules that hold up the rest</div>
+    </div>
+    <div class="rules">
+      <div class="rule"><div class="k">Chosen tools, not improvised ones</div><p>Graphify for the graph, Fallow for analysis. Pinned versions. The agent does not invent its own indexer.</p></div>
+      <div class="rule"><div class="k">Source to the repo, derived to the machine</div><p>Specs, baseline, decisions and context are versioned. Graphs, reports and evidence are regenerated where they are needed.</p></div>
+      <div class="rule"><div class="k">What is inherited is preserved</div><p>The CLAUDE.md or copilot-instructions that already exists is team knowledge. It gets classified and migrated; it is never overwritten without confirmation.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="eyebrow">MVP</div>
+    <div>One JS/TS repo, one type of feature. First the adapter contract, the manifest and the agent-identity-in-hooks spike. Then discovery, baseline, short spec, two agents separated by permissions, and the traceability reviewer in inform mode until the metrics let it block.</div>
+  </footer>
+</div>
