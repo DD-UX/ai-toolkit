@@ -1,0 +1,15 @@
+{
+  "name": "dd-ux",
+  "description": "Claude Code plugins by Diego Díaz",
+  "owner": {
+    "name": "Diego Díaz",
+    "url": "https://www.diegodiaz.dev"
+  },
+  "plugins": [
+    {
+      "name": "ai-toolkit",
+      "source": "./plugins/ai-toolkit",
+      "description": "Onboards Claude Code onto any repo: maps the project, pins what works today as a baseline, and generates the agents, hooks and skills to build new features without breaking old ones."
+    }
+  ]
+}
