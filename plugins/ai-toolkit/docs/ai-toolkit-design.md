@@ -1,6 +1,6 @@
 # AI Toolkit: design document
 
-Version 0.7, September 2026. Result of the initial planning session plus an external review. This document is the design reference for the toolkit; the MVP cut is at the end. It ships with the plugin and is the reference the `init` skill follows.
+Version 0.8, December 2026. Result of the initial planning session plus an external review. This document is the design reference for the toolkit; the MVP cut is at the end. It ships with the plugin and is the reference the `init` skill follows.
 
 ## 1. Goal
 
@@ -290,9 +290,24 @@ What runs: reference to the criterion it fixes in the commit message, levels 0 a
 ## 9. Other skills
 
 - **Systematic debugging.** Reproduce, isolate, hypothesize, verify. Based on superpowers.
-- **Upgrade.** Bump the SDK, migrate a major library, update dependencies in bulk. Natural baseline use case.
+- **Upgrade and modernization** (`/ai-toolkit:modernize`). Bump the SDK, migrate a major library, rewrite or rebuild a legacy area. Built on Anthropic's `code-modernization` plugin, installed as-is with a pinned version (1.2.0), instead of a toolkit-owned implementation. See 9.1.
 - **Handoff.** Installed as-is.
 - **Graphify.** Installed as-is; see 4.1.
+
+### 9.1 Modernization with code-modernization
+
+Why a vetted plugin and not our own skill: it already does what the upgrade skill needed and does it with the same principles as the toolkit. People decide at fixed gates; target versions are looked up, not remembered; and the proof of equivalence is computed by scripts from parsed test results, not from the model's opinion. Writing a second version would duplicate it and drift.
+
+What the toolkit adds around it:
+
+- **When.** Discovery pass 1 lists modernization candidates (out-of-support or far-behind runtimes and frameworks) and the bridge skill picks the track: understand, uplift, transform or reimagine.
+- **Where.** The plugin runs in a sibling workspace, never in the project root, and links the code without copying it. Human decisions (intent, preflight answers, reviewed rules, approved brief, signed verification) are synced into `.claude/ai-toolkit/modernization/<name>/` in the repo; reports, logs and working copies stay on the machine (2.1).
+- **Baseline.** Reviewed business rules (`RULE-NNN`, given/when/then, `file:line`) without a covering test become critical untested paths and characterization test candidates (5).
+- **Specs and traceability.** A feature that touches code cited by a rule imports it as an acceptance criterion with both IDs, so the traceability reviewer checks it (7).
+- **Gates.** `PROVEN` passes; `PARTLY PROVEN` informs; `NOT PROVEN` counts as a regression against the baseline and blocks the PR unless an exception is recorded (6).
+- **Cost and privacy.** Fan-out steps start many agents, so every run starts with a one-module pilot. The plugin's usage counts are on by default; `/ai-toolkit:modernize` asks once and records the decision in the manifest.
+
+Limits: the plugin's own layout (`analysis/`, `legacy/`, `modernized/`) is kept as-is; the toolkit syncs from it and never rewrites it. Its live pane depends on early-access function hooks and is optional.
 
 ## 10. Expo/Supabase adapter
 

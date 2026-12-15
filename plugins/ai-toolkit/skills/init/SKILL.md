@@ -47,7 +47,8 @@ Write each output to `.claude/ai-toolkit/context/`. One file per topic. Every cl
 6. `ai-context-audit.md`: inventory every existing AI context file (`CLAUDE.md` root and nested, `AGENTS.md`, `copilot-instructions.md`, `.cursorrules`, `.cursor/rules`, `.windsurfrules`, `GEMINI.md`, `.claude/**`, `.mcp.json`). Classify each rule as `preserve`, `migrate`, `prune` or `conflict` per section 4.2, with evidence. Respect existing delegation patterns. Propose; do not apply.
 7. `repo-hygiene.md`: committed files that should be local (tool outputs, reports, caches, `.env` files, secrets) per section 2.1.
 8. Graph: if Graphify is installed (`graphify --version`), run `/graphify .` and add `graphify-out/` to `.gitignore`. Write a one-screen summary of main modules and their relations to `context/graph-summary.md`. If Graphify is not installed, record the capability as `unsupported`, tell the user how to install it, and continue.
-9. `discovery-report.md`: findings ranked by risk, not by category, plus all open questions collected from the files above.
+9. Modernization candidates: runtimes, frameworks and major libraries whose installed version is out of support or several majors behind. Look support dates up, never from memory. List them in the report with the source and date checked, and suggest `/ai-toolkit:modernize` for each.
+10. `discovery-report.md`: findings ranked by risk, not by category, plus all open questions collected from the files above.
 
 ## Phase 3: baseline
 
@@ -68,7 +69,7 @@ Follow the destinations from section 2.1 and the classification from the AI cont
 
 ## Phase 5: as-is skills
 
-Install nothing automatically. List the pinned versions the design expects (Graphify, superpowers, handoff skills) and what is already present. Ask before installing each one.
+Install nothing automatically. List the pinned versions the design expects (Graphify, superpowers, handoff skills, and `code-modernization` 1.2.0 when discovery found modernization candidates) and what is already present. Ask before installing each one.
 
 ## Phase 6: manifest
 

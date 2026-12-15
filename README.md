@@ -34,7 +34,7 @@ The first run is a dry-run plan: it shows everything it would create, change or 
 
 <a href="https://www.diegodiaz.dev/work/ai-toolkit"><img src="./.github/assets/decisions.svg" width="100%" alt="Key decisions. Roles by permission, not by prompt. CLI plus skill over MCP. Inform first, block later."></a>
 
-<a href="https://www.diegodiaz.dev/work/ai-toolkit"><img src="./.github/assets/skills.svg" width="100%" alt="Skills that ship with it: /ai-toolkit:init, /ai-toolkit:create-feature, /ai-toolkit:handoff-set, /ai-toolkit:handoff-take, /ai-toolkit:watch-youtube."></a>
+<a href="https://www.diegodiaz.dev/work/ai-toolkit"><img src="./.github/assets/skills.svg" width="100%" alt="Skills that ship with it: /ai-toolkit:init, /ai-toolkit:create-feature, /ai-toolkit:handoff-set, /ai-toolkit:handoff-take, /ai-toolkit:watch-youtube, /ai-toolkit:modernize."></a>
 
 ## Ground rules
 
@@ -47,7 +47,7 @@ The first run is a dry-run plan: it shows everything it would create, change or 
 
 - [Claude Code](https://code.claude.com/docs) and git.
 - JavaScript and TypeScript repos get the full adapter today. Other ecosystems are detected and recorded as unsupported instead of improvised.
-- Optional: Graphify for the project graph, and `yt-dlp` plus `ffmpeg` for `watch-youtube`. The skills detect them and explain how to install; they never install anything on their own.
+- Optional: Graphify for the project graph, `yt-dlp` plus `ffmpeg` for `watch-youtube`, and Anthropic's [code-modernization](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-modernization) plugin (pinned 1.2.0) for `/ai-toolkit:modernize`. The skills detect them and explain how to install; they never install anything on their own.
 
 ## Docs
 
