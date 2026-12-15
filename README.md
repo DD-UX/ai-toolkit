@@ -56,6 +56,10 @@ The first run is a dry-run plan: it shows everything it would create, change or 
 
 <a href="https://www.diegodiaz.dev/work/ai-toolkit"><img src="./.github/assets/case-study.svg" width="100%" alt="Read the full case study: the problem, the design and what comes next, at diegodiaz.dev/work/ai-toolkit."></a>
 
+## Acknowledgements
+
+The `/ai-toolkit:modernize` skill was added in collaboration with [Joel Gouveia](https://www.linkedin.com/in/joelfgouveia), Engineering Manager at [Method Procurement Technologies](https://www.linkedin.com/company/method-dental-procurement).
+
 ## Releases
 
 Versions follow [semantic versioning](https://semver.org) and are published automatically with [semantic-release](https://semantic-release.gitbook.io) from [Conventional Commits](https://www.conventionalcommits.org) on `main`: `fix:` ships a patch, `feat:` a minor, and a `BREAKING CHANGE:` footer a major. Each release updates the [changelog](./CHANGELOG.md), tags the version and bumps the plugin manifest, so installed copies can pick up the new version.
