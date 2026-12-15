@@ -1,6 +1,6 @@
 {
   "name": "ai-toolkit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Onboards Claude Code onto any repo: maps the project, pins what works today as a baseline, and generates the agents, hooks and skills to build new features without breaking old ones.",
   "author": {
     "name": "Diego Díaz",
@@ -9,5 +9,12 @@
   "homepage": "https://www.diegodiaz.dev/work/ai-toolkit",
   "repository": "https://github.com/DD-UX/ai-toolkit",
   "license": "MIT",
-  "keywords": ["claude-code", "plugin", "skills", "agents", "hooks", "developer-experience"]
+  "keywords": [
+    "claude-code",
+    "plugin",
+    "skills",
+    "agents",
+    "hooks",
+    "developer-experience"
+  ]
 }
